@@ -3,7 +3,9 @@
 ## 0.2.1 (2026-12-28)
 
 ### Bug fixes
-* A profile serialization issue in `Auth` preventing `Credentials`, `Token`, and `Apikey` objects to be pickled with newer versions of the `cryptography` releases has been resolved (#18).
+* A profile serialization issue in `Auth` preventing `Credentials`, `Token`, and `Apikey` objects to be pickled with newer versions of the `cryptography` releases has been resolved ([#18](https://github.com/CDCgov/pynssp/issues/18)).
+* The `alert_nbinom()` function has been modified to accept week-ending dates on any weekday.
+The `alert_serfling()` function has been modified to accept week-ending dates on any weekday.
 
 ## 0.2.0 (2026-11-03)
 
