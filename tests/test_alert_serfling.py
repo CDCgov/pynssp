@@ -57,7 +57,7 @@ def test_alert_serfling_week_ending_saturday():
     df = pd.DataFrame({'date': dates, 'count': counts})
 
     df_serfling = alert_serfling(df, baseline_end='2020-03-01')
-    assert len(df_serfling) == len(df)
+    assert len(df_serfling.columns) == len(df.columns) + 5
 
     with pytest.raises(ValueError, match="Not all weeks"):
         alert_serfling(df.drop(index=10), baseline_end='2020-03-01')

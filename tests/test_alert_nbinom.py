@@ -57,7 +57,7 @@ def test_alert_nbinom_week_ending_saturday():
     df = pd.DataFrame({'date': dates, 'count': counts})
 
     df_nbinom = alert_nbinom(df, baseline_end='2020-03-01')
-    assert len(df_nbinom) == len(df)
+    assert len(df_nbinom.columns) == len(df.columns) + 5
 
     with pytest.raises(ValueError, match="Not all weeks"):
         alert_nbinom(df.drop(index=10), baseline_end='2020-03-01')
