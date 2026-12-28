@@ -109,6 +109,16 @@ else:
 endef
 export COPY_PATH_PYSCRIPT
 
+define VERIFY_FILE_PYSCRIPT
+import pathlib
+import sys
+
+path = pathlib.Path(sys.argv[1])
+if not path.is_file():
+	raise FileNotFoundError(f"Expected file was not generated: {path}")
+endef
+export VERIFY_FILE_PYSCRIPT
+
 define LIST_DIST_PYSCRIPT
 import pathlib
 
@@ -161,7 +171,10 @@ docs: ## generate Sphinx HTML documentation, including API docs
 	$(BROWSER) docs/_build/html/index.html
 
 pdfdocs: ## generate Sphinx PDF documentation, including API docs
-	$(MAKE) -C docs latexpdf -i
+	$(PYTHON) -c "$$REMOVE_PATHS_PYSCRIPT" docs/_build/latex/pynssp.pdf docs/pynssp.pdf
+	$(MAKE) -C docs clean
+	$(MAKE) -C docs latexpdf
+	$(PYTHON) -c "$$VERIFY_FILE_PYSCRIPT" docs/_build/latex/pynssp.pdf
 	$(PYTHON) -c "$$COPY_PATH_PYSCRIPT" docs/_build/latex/pynssp.pdf docs/pynssp.pdf
 
 servedocs: docs ## compile the docs watching for changes
