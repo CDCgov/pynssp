@@ -1,5 +1,10 @@
 # Release Notes
 
+## 0.2.1 (2026-12-28)
+
+### Bug fixes
+* A profile serialization issue in `Auth` preventing `Credentials`, `Token`, and `Apikey` objects to be pickled with newer versions of the `cryptography` releases has been resolved (#18).
+
 ## 0.2.0 (2026-11-03)
 
 ### Bug fixes

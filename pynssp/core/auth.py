@@ -1,3 +1,4 @@
+from base64 import urlsafe_b64encode
 from json import loads
 from io import StringIO
 from cryptography.fernet import Fernet
@@ -13,7 +14,25 @@ class Auth:
     def __init__(self):
         """Initializes a new Auth object.
         """
-        self._k = Fernet(Fernet.generate_key())
+        self._fk = Fernet.generate_key()
+        self._k = Fernet(self._fk)
+
+    def __getstate__(self):
+        state = self.__dict__.copy()
+        state.pop("_k", None)
+        return state
+
+    def __setstate__(self, state):
+        self.__dict__.update(state)
+        if "_fk" not in self.__dict__:
+            if "_k" not in self.__dict__:
+                raise ValueError("Invalid profile state: missing encryption key.")
+            sk = getattr(self._k, "_sk", None)
+            ek = getattr(self._k, "_ek", None)
+            if sk is None or ek is None:
+                raise ValueError("Invalid profile state: unable to recover encryption key.")
+            self._fk = urlsafe_b64encode(sk + ek)
+        self._k = Fernet(self._fk)
 
     def get_api_response(self, url):
         pass

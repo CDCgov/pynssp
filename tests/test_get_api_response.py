@@ -1,4 +1,5 @@
 import os
+from pickle import load
 import pytest
 from pynssp import get_api_response, Credentials, Token, Apikey
 import requests
@@ -38,6 +39,25 @@ def test_profile_save(profile, tokenProfile, apikeyProfile):
     assert os.path.isfile("test.pkl")
     assert os.path.isfile("test2.pkl")
     assert os.path.isfile("test3.pkl")
+
+    with open("myProfile.pkl", "rb") as profile_file:
+        loaded_profile = load(profile_file)
+    with open("tokenProfile.pkl", "rb") as token_file:
+        loaded_token_profile = load(token_file)
+    with open("apikeyProfile.pkl", "rb") as apikey_file:
+        loaded_apikey_profile = load(apikey_file)
+
+    assert isinstance(loaded_profile, Credentials)
+    assert isinstance(loaded_token_profile, Token)
+    assert isinstance(loaded_apikey_profile, Apikey)
+
+    loaded_profile.pickle(file="test4.pkl")
+    loaded_token_profile.pickle(file="test5.pkl")
+    loaded_apikey_profile.pickle(file="test6.pkl")
+
+    assert os.path.isfile("test4.pkl")
+    assert os.path.isfile("test5.pkl")
+    assert os.path.isfile("test6.pkl")
 
     test_files = os.listdir(".")
 
