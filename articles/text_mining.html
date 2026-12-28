@@ -19,7 +19,7 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
-        <title>Text Mining Example &mdash; pynssp 0.2.0 documentation</title>
+        <title>Text Mining Example &mdash; pynssp 0.2.1 documentation</title>
     
     <link rel="stylesheet" type="text/css" href="../_static/dist/fontawesome.css" />
       <link rel="stylesheet" type="text/css" href="../_static/dist/theme.css?v=9cdaa676" />
@@ -27,7 +27,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=dd081c42" />
             <link rel="index" title="Index" href="../genindex.html" />
             <link rel="search" title="Search" href="../search.html" />
-            <link rel="top" title="pynssp 0.2.0 documentation" href="#" />
+            <link rel="top" title="pynssp 0.2.1 documentation" href="#" />
             <link rel="next" title="pynssp" href="../modules.html" />
             <link rel="prev" title="Anomaly Detection and Trend Classification" href="anomaly_detection.html" />
     
@@ -296,8 +296,8 @@
 </pre></div>
 </div>
 </section>
-<section id="n-gram-frequencies">
-<span id="ngram-frequency"></span><h2>n-gram Frequencies<a class="headerlink" href="#n-gram-frequencies" title="Link to this heading">¶</a></h2>
+<section id="ngram-frequency">
+<span id="n-gram-frequencies"></span><h2>n-gram Frequencies<a class="headerlink" href="#ngram-frequency" title="Link to this heading">¶</a></h2>
 <p>We summarize the top 10 chief complaint unigram and bigram frequencies and visualize the results in horizontal bar charts.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sns</span><span class="o">.</span><span class="n">set_style</span><span class="p">(</span><span class="s2">"white"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt;</span>
@@ -388,8 +388,8 @@
 <p><a class="reference internal" href="#ngram-frequency"><img alt="Co-occurrence Network Graph" src="../_images/cooccurenceGraph.png" /></a></p>
 </section>
 </section>
-<section id="pearson-pairwise-correlation-chief-complaint-network-graph">
-<span id="pearson-pairwise-correlation-network-graph"></span><h2>Pearson Pairwise Correlation Chief Complaint Network Graph<a class="headerlink" href="#pearson-pairwise-correlation-chief-complaint-network-graph" title="Link to this heading">¶</a></h2>
+<section id="pearson-pairwise-correlation-network-graph">
+<span id="pearson-pairwise-correlation-chief-complaint-network-graph"></span><h2>Pearson Pairwise Correlation Chief Complaint Network Graph<a class="headerlink" href="#pearson-pairwise-correlation-network-graph" title="Link to this heading">¶</a></h2>
 <p>While co-occurrence measures how frequently two terms appear together in the same chief complaint, the Phi coefficient measures how strongly two terms are associated. The Phi coefficient between two words, <span class="math notranslate nohighlight">\(w_1\)</span> and <span class="math notranslate nohighlight">\(w_2\)</span>, is defined as:</p>
 <div class="math notranslate nohighlight">
 \[\phi = \frac{n_{11}n_{00} - n_{10}n_{01}}{\sqrt{n_{1 \bullet}n_{0 \bullet}n_{\bullet 0}n_{\bullet 1}}}.\]</div>
@@ -539,12 +539,12 @@
 <li><a class="reference internal" href="#introduction">Introduction</a></li>
 <li><a class="reference internal" href="#data-pull-from-nssp-essence">Data Pull from NSSP-ESSENCE</a></li>
 <li><a class="reference internal" href="#tokenization">Tokenization</a></li>
-<li><a class="reference internal" href="#n-gram-frequencies">n-gram Frequencies</a></li>
+<li><a class="reference internal" href="#ngram-frequency">n-gram Frequencies</a></li>
 <li><a class="reference internal" href="#chief-complaint-term-co-occurrence-and-correlation">Chief Complaint Term Co-occurrence and Correlation</a><ul>
 <li><a class="reference internal" href="#chief-complaint-term-co-occurrence-network-graph">Chief Complaint Term Co-occurrence Network Graph</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#pearson-pairwise-correlation-chief-complaint-network-graph">Pearson Pairwise Correlation Chief Complaint Network Graph</a></li>
+<li><a class="reference internal" href="#pearson-pairwise-correlation-network-graph">Pearson Pairwise Correlation Chief Complaint Network Graph</a></li>
 </ul>
 </li>
 </ul>
@@ -580,7 +580,7 @@
     </div>
         </div>
     </footer>
-        <script src="../_static/documentation_options.js?v=938c9ccc"></script>
+        <script src="../_static/documentation_options.js?v=37f418d5"></script>
         <script src="../_static/doctools.js?v=fd6eb6e6"></script>
         <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
         <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -601,13 +601,14 @@
     <details class="rst-versions" role="note" aria-label="Versions">
       <summary class="rst-current-version">
         <span class="fa fa-book"> Read the Docs</span>
-        v: 0.2.0 latest
+        v: 0.2.1 latest
         <span class="fa fa-caret-down"></span>
       </summary>
       <div class="rst-other-versions">
         <dl>
           <dt>Versions</dt>
-          <dd><a href="https://github.com/CDCgov/pynssp/releases/latest">latest (0.2.0)</a></dd>
+          <dd><a href="https://github.com/CDCgov/pynssp/releases/latest">latest (0.2.1)</a></dd>
+            <dd><a href="https://pypi.org/project/pynssp/0.2.1/">0.2.1</a></dd>
             <dd><a href="https://pypi.org/project/pynssp/0.2.0/">0.2.0</a></dd>
             <dd><a href="https://pypi.org/project/pynssp/0.1.0/">0.1.0</a></dd>
         </dl>

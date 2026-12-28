@@ -19,7 +19,7 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
-        <title>Anomaly Detection and Trend Classification &mdash; pynssp 0.2.0 documentation</title>
+        <title>Anomaly Detection and Trend Classification &mdash; pynssp 0.2.1 documentation</title>
     
     <link rel="stylesheet" type="text/css" href="../_static/dist/fontawesome.css" />
       <link rel="stylesheet" type="text/css" href="../_static/dist/theme.css?v=9cdaa676" />
@@ -27,7 +27,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=dd081c42" />
             <link rel="index" title="Index" href="../genindex.html" />
             <link rel="search" title="Search" href="../search.html" />
-            <link rel="top" title="pynssp 0.2.0 documentation" href="#" />
+            <link rel="top" title="pynssp 0.2.1 documentation" href="#" />
             <link rel="next" title="Text Mining Example" href="text_mining.html" />
             <link rel="prev" title="Getting started" href="intro.html" />
     
@@ -370,8 +370,8 @@
 </div>
 <p><a class="reference internal" href="#regression-ewma-switch"><img alt="Regression/EWMA Switch Detector" src="../_images/switch.png" /></a></p>
 </section>
-<section id="farrington-temporal-detector">
-<span id="modified-farrington-detector"></span><h2>Farrington Temporal Detector<a class="headerlink" href="#farrington-temporal-detector" title="Link to this heading">¶</a></h2>
+<section id="modified-farrington-detector">
+<span id="farrington-temporal-detector"></span><h2>Farrington Temporal Detector<a class="headerlink" href="#modified-farrington-detector" title="Link to this heading">¶</a></h2>
 <p>The Farrington algorithm is intended for weekly time series of counts spanning multiple years.</p>
 <p>The Original Farrington Algorithm uses quasi-Poisson generalized linear regression models that are fit to baseline counts associated with reference dates in a defined number of previous years, including a defined number of weeks before and after each reference date.</p>
 <p>The Modified implementation of the original Farrington algorithm improves performance by including more historical data in the baseline.</p>
@@ -436,8 +436,8 @@
 </div>
 <p><a class="reference internal" href="#modified-farrington-detector"><img alt="Farrington Temporal Detector" src="../_images/farrington.png" /></a></p>
 </section>
-<section id="negative-binomial-regression">
-<span id="negative-binomial-detector"></span><h2>Negative Binomial Regression<a class="headerlink" href="#negative-binomial-regression" title="Link to this heading">¶</a></h2>
+<section id="negative-binomial-detector">
+<span id="negative-binomial-regression"></span><h2>Negative Binomial Regression<a class="headerlink" href="#negative-binomial-detector" title="Link to this heading">¶</a></h2>
 <p>The Negative Binomial Regression algorithm is intended for weekly time series spanning multiple years and fits a negative binomial regression model with a time term and cyclic sine and cosine terms to a baseline period that spans 2 or more years.</p>
 <p>Inclusion of cyclic terms in the model is intended to account for seasonality common in multi-year weekly time series of counts for syndromes and diseases such as influenza, RSV, and norovirus. Each baseline model is used to make weekly forecasts for all weeks following the baseline period. One-sided upper 95% prediction interval bounds are computed for each week in the prediction period. Alarms are signaled for any week during which the observed weekly count exceeds the upper bound of the prediction interval.</p>
 <p>The Negative Binomial Regression detector can be applied with the <code class="docutils literal notranslate"><span class="pre">alert_nbinom()</span></code> function (run <code class="docutils literal notranslate"><span class="pre">help(alert_nbinom)</span></code> in your Python console or <code class="docutils literal notranslate"><span class="pre">alert_nbinom?</span></code> in Jupyter Notebook or JupyterLab for more).</p>
@@ -711,8 +711,8 @@ Each baseline model is used to make weekly forecasts for all weeks following the
 <li><a class="reference internal" href="#exponentially-weighted-moving-average-ewma">Exponentially Weighted Moving Average (EWMA)</a></li>
 <li><a class="reference internal" href="#adaptive-multiple-regression">Adaptive Multiple Regression</a></li>
 <li><a class="reference internal" href="#regression-ewma-switch">Regression/EWMA Switch</a></li>
-<li><a class="reference internal" href="#farrington-temporal-detector">Farrington Temporal Detector</a></li>
-<li><a class="reference internal" href="#negative-binomial-regression">Negative Binomial Regression</a></li>
+<li><a class="reference internal" href="#modified-farrington-detector">Farrington Temporal Detector</a></li>
+<li><a class="reference internal" href="#negative-binomial-detector">Negative Binomial Regression</a></li>
 <li><a class="reference internal" href="#original-serfling-detector">Original Serfling Detector</a></li>
 <li><a class="reference internal" href="#trend-classification">Trend Classification</a></li>
 </ul>
@@ -750,7 +750,7 @@ Each baseline model is used to make weekly forecasts for all weeks following the
     </div>
         </div>
     </footer>
-        <script src="../_static/documentation_options.js?v=938c9ccc"></script>
+        <script src="../_static/documentation_options.js?v=37f418d5"></script>
         <script src="../_static/doctools.js?v=fd6eb6e6"></script>
         <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
         <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -769,13 +769,14 @@ Each baseline model is used to make weekly forecasts for all weeks following the
     <details class="rst-versions" role="note" aria-label="Versions">
       <summary class="rst-current-version">
         <span class="fa fa-book"> Read the Docs</span>
-        v: 0.2.0 latest
+        v: 0.2.1 latest
         <span class="fa fa-caret-down"></span>
       </summary>
       <div class="rst-other-versions">
         <dl>
           <dt>Versions</dt>
-          <dd><a href="https://github.com/CDCgov/pynssp/releases/latest">latest (0.2.0)</a></dd>
+          <dd><a href="https://github.com/CDCgov/pynssp/releases/latest">latest (0.2.1)</a></dd>
+            <dd><a href="https://pypi.org/project/pynssp/0.2.1/">0.2.1</a></dd>
             <dd><a href="https://pypi.org/project/pynssp/0.2.0/">0.2.0</a></dd>
             <dd><a href="https://pypi.org/project/pynssp/0.1.0/">0.1.0</a></dd>
         </dl>

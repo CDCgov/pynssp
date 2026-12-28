@@ -12,14 +12,14 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://cdcgov.github.io/pynssp/history.html" />
 <meta property="og:site_name" content="pynssp" />
-<meta property="og:description" content="0.2.0 (2026-11-03): Bug fixes: The install issue related to package data has been fixed., The package info to document Python support up to 3.14 has been updated, The change_dates() function has be..." />
+<meta property="og:description" content="0.2.1 (2026-12-28): Bug fixes: A profile serialization issue in Auth preventing Credentials, Token, and Apikey objects to be pickled with newer versions of the cryptography releases has been resolv..." />
 <meta property="og:image" content="https://cdcgov.github.io/pynssp/_static/logo.png" />
 <meta property="og:image:alt" content="pynssp logo" />
-<meta name="description" content="0.2.0 (2026-11-03): Bug fixes: The install issue related to package data has been fixed., The package info to document Python support up to 3.14 has been updated, The change_dates() function has be..." />
+<meta name="description" content="0.2.1 (2026-12-28): Bug fixes: A profile serialization issue in Auth preventing Credentials, Token, and Apikey objects to be pickled with newer versions of the cryptography releases has been resolv..." />
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
-        <title>Release Notes &mdash; pynssp 0.2.0 documentation</title>
+        <title>Release Notes &mdash; pynssp 0.2.1 documentation</title>
     
     <link rel="stylesheet" type="text/css" href="_static/dist/fontawesome.css" />
       <link rel="stylesheet" type="text/css" href="_static/dist/theme.css?v=9cdaa676" />
@@ -27,7 +27,7 @@
       <link rel="stylesheet" type="text/css" href="_static/custom.css?v=dd081c42" />
             <link rel="index" title="Index" href="genindex.html" />
             <link rel="search" title="Search" href="search.html" />
-            <link rel="top" title="pynssp 0.2.0 documentation" href="#" />
+            <link rel="top" title="pynssp 0.2.1 documentation" href="#" />
             <link rel="next" title="Credits" href="authors.html" />
             <link rel="prev" title="pynssp.detectors package" href="pynssp.detectors.html" />
     
@@ -164,9 +164,18 @@
     <section class="tex2jax_ignore mathjax_ignore" id="release-notes">
 <h1>Release Notes<a class="headerlink" href="#release-notes" title="Link to this heading">¶</a></h1>
 <section id="id1">
-<h2>0.2.0 (2026-11-03)<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<h2>0.2.1 (2026-12-28)<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <section id="bug-fixes">
 <h3>Bug fixes<a class="headerlink" href="#bug-fixes" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>A profile serialization issue in <code class="docutils literal notranslate"><span class="pre">Auth</span></code> preventing <code class="docutils literal notranslate"><span class="pre">Credentials</span></code>, <code class="docutils literal notranslate"><span class="pre">Token</span></code>, and <code class="docutils literal notranslate"><span class="pre">Apikey</span></code> objects to be pickled with newer versions of the <code class="docutils literal notranslate"><span class="pre">cryptography</span></code> releases has been resolved (#18).</p></li>
+</ul>
+</section>
+</section>
+<section id="id2">
+<h2>0.2.0 (2026-11-03)<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<section id="id3">
+<h3>Bug fixes<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>The install issue related to package data has been fixed.</p></li>
 <li><p>The package info to document Python support up to 3.14 has been updated</p></li>
@@ -216,15 +225,15 @@ The new <code class="docutils literal notranslate"><span class="pre">Apikey</spa
 </ul>
 </section>
 </section>
-<section id="id2">
-<h2>0.1.0 (2023-06-22)<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<section id="id4">
+<h2>0.1.0 (2023-06-22)<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>First release on PyPI.</p></li>
 </ul>
 <section id="features">
 <h3>Features<a class="headerlink" href="#features" title="Link to this heading">¶</a></h3>
-<section id="id3">
-<h4>Credentials Management<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h4>
+<section id="id5">
+<h4>Credentials Management<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h4>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">create_profile()</span></code> initializes a <code class="docutils literal notranslate"><span class="pre">Credentials</span></code> object from a username and password.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">create_token_profile()</span></code> initializes a <code class="docutils literal notranslate"><span class="pre">Token</span></code> object from a REST API token.</p></li>
@@ -259,15 +268,15 @@ The new <code class="docutils literal notranslate"><span class="pre">Apikey</spa
 <li><p><code class="docutils literal notranslate"><span class="pre">get_scenario2()</span></code> loads a a subset of the simulated time series data (“scenario #2”).</p></li>
 </ul>
 </section>
-<section id="id4">
-<h4>Utility Functions<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h4>
+<section id="id6">
+<h4>Utility Functions<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h4>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">change_dates()</span></code> modifies the start and end dates in a given URL to new dates, if provided.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">webscrape_icd()</span></code> scrapes ICD Codes from the Web.</p></li>
 </ul>
 </section>
-<section id="id5">
-<h4>Classes<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h4>
+<section id="id7">
+<h4>Classes<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h4>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">Credentials</span></code> is an abstract representation of a profile object given a username and password strings.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">Token</span></code> is an abstract representation of a profile object given a token string.</p></li>
@@ -295,8 +304,12 @@ The new <code class="docutils literal notranslate"><span class="pre">Apikey</spa
                             <p class="font-weight-bold" id="page-toc-heading">Page contents</p>
                             <ul>
 <li><a class="reference internal" href="#">Release Notes</a><ul>
-<li><a class="reference internal" href="#id1">0.2.0 (2026-11-03)</a><ul>
+<li><a class="reference internal" href="#id1">0.2.1 (2026-12-28)</a><ul>
 <li><a class="reference internal" href="#bug-fixes">Bug fixes</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id2">0.2.0 (2026-11-03)</a><ul>
+<li><a class="reference internal" href="#id3">Bug fixes</a></li>
 <li><a class="reference internal" href="#new-features">New Features</a><ul>
 <li><a class="reference internal" href="#anomaly-detection">Anomaly Detection</a></li>
 <li><a class="reference internal" href="#credentials-management">Credentials Management</a></li>
@@ -307,14 +320,14 @@ The new <code class="docutils literal notranslate"><span class="pre">Apikey</spa
 <li><a class="reference internal" href="#other">Other</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id2">0.1.0 (2023-06-22)</a><ul>
+<li><a class="reference internal" href="#id4">0.1.0 (2023-06-22)</a><ul>
 <li><a class="reference internal" href="#features">Features</a><ul>
-<li><a class="reference internal" href="#id3">Credentials Management</a></li>
+<li><a class="reference internal" href="#id5">Credentials Management</a></li>
 <li><a class="reference internal" href="#rest-api-data-pulls">REST API data pulls</a></li>
 <li><a class="reference internal" href="#anomaly-detection-and-trend-classification">Anomaly Detection and Trend Classification</a></li>
 <li><a class="reference internal" href="#added-data">Added Data</a></li>
-<li><a class="reference internal" href="#id4">Utility Functions</a></li>
-<li><a class="reference internal" href="#id5">Classes</a></li>
+<li><a class="reference internal" href="#id6">Utility Functions</a></li>
+<li><a class="reference internal" href="#id7">Classes</a></li>
 </ul>
 </li>
 </ul>
@@ -354,7 +367,7 @@ The new <code class="docutils literal notranslate"><span class="pre">Apikey</spa
     </div>
         </div>
     </footer>
-        <script src="_static/documentation_options.js?v=938c9ccc"></script>
+        <script src="_static/documentation_options.js?v=37f418d5"></script>
         <script src="_static/doctools.js?v=fd6eb6e6"></script>
         <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
         <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -373,13 +386,14 @@ The new <code class="docutils literal notranslate"><span class="pre">Apikey</spa
     <details class="rst-versions" role="note" aria-label="Versions">
       <summary class="rst-current-version">
         <span class="fa fa-book"> Read the Docs</span>
-        v: 0.2.0 latest
+        v: 0.2.1 latest
         <span class="fa fa-caret-down"></span>
       </summary>
       <div class="rst-other-versions">
         <dl>
           <dt>Versions</dt>
-          <dd><a href="https://github.com/CDCgov/pynssp/releases/latest">latest (0.2.0)</a></dd>
+          <dd><a href="https://github.com/CDCgov/pynssp/releases/latest">latest (0.2.1)</a></dd>
+            <dd><a href="https://pypi.org/project/pynssp/0.2.1/">0.2.1</a></dd>
             <dd><a href="https://pypi.org/project/pynssp/0.2.0/">0.2.0</a></dd>
             <dd><a href="https://pypi.org/project/pynssp/0.1.0/">0.1.0</a></dd>
         </dl>
