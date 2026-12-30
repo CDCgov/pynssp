@@ -61,3 +61,16 @@ def test_alert_serfling_week_ending_saturday():
 
     with pytest.raises(ValueError, match="Not all weeks"):
         alert_serfling(df.drop(index=10), baseline_end='2020-03-01')
+
+
+def test_alert_serfling_does_not_depend_on_row_order():
+    rng = np.random.default_rng(1)
+    dates = pd.date_range('2016-01-03', periods=312, freq='7D')
+    df = pd.DataFrame({
+        'date': dates,
+        'count': rng.poisson(100 + 60 * np.cos(2 * np.pi * np.arange(312) / 52.18))
+    })
+
+    expected = alert_serfling(df, baseline_end='2020-03-01')
+    shuffled = df.sample(frac=1, random_state=0)
+    pd.testing.assert_frame_equal(alert_serfling(shuffled, baseline_end='2020-03-01'), expected)

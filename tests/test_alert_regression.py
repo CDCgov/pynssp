@@ -45,3 +45,16 @@ def test_alert_regression(df, df2):
 
     with pytest.raises(Exception):
         alert_regression(df2)
+
+
+def test_alert_regression_does_not_depend_on_row_order():
+    rng = np.random.default_rng(1)
+    dates = pd.date_range('2024-01-01', periods=120)
+    df = pd.DataFrame({
+        'date': dates,
+        'count': rng.poisson(np.where(dates.weekday < 5, 120, 60))
+    })
+
+    expected = alert_regression(df)
+    pd.testing.assert_frame_equal(alert_regression(df.iloc[::-1]), expected)
+    pd.testing.assert_frame_equal(alert_regression(df.sample(frac=1, random_state=0)), expected)
